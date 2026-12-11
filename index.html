@@ -1,0 +1,1314 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#10051f">
+<meta name="description" content="FUNLINK | ربات رزرو تبلیغات لینکدونی فانلینک">
+<title>FUNLINK | تبلیغات هوشمند</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#0b0618;
+ --purple:#a12cff;
+ --pink:#ec37f5;
+ --blue:#168cff;
+ --cyan:#32d9ff;
+ --white:#fff;
+ --muted:#b4a6ce;
+ --line:rgba(192,111,255,.2);
+}
+
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ -webkit-tap-highlight-color:transparent;
+}
+
+html{
+ scroll-behavior:smooth;
+}
+
+body{
+ font-family:'Vazirmatn',sans-serif;
+ background:var(--bg);
+ color:var(--white);
+ min-height:100vh;
+ overflow-x:hidden;
+}
+
+button,a{font-family:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+
+/* BACKGROUND */
+
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-5;
+ background:
+ radial-gradient(ellipse at 15% 15%,#4c0879 0,transparent 37%),
+ radial-gradient(ellipse at 90% 45%,#102b70 0,transparent 38%),
+ radial-gradient(ellipse at 50% 100%,#390b60 0,transparent 45%),
+ #0b0618;
+}
+
+body:after{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-4;
+ pointer-events:none;
+ opacity:.18;
+ background-image:radial-gradient(#d68aff 1px,transparent 1px);
+ background-size:32px 32px;
+}
+
+#particles{
+ position:fixed;
+ inset:0;
+ z-index:-2;
+ width:100%;
+ height:100%;
+ pointer-events:none;
+}
+
+/* APP */
+
+.app{
+ max-width:490px;
+ width:100%;
+ margin:auto;
+ padding:0 17px calc(115px + env(safe-area-inset-bottom));
+ min-height:100vh;
+}
+
+/* HEADER */
+
+.header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:20px 0 17px;
+}
+
+.brand{
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
+
+.brand-icon{
+ width:45px;
+ height:45px;
+ border-radius:14px;
+ background:linear-gradient(145deg,#9c2cff,#3320a9);
+ border:1px solid #d88aff;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ box-shadow:0 0 24px #a12cff66;
+ font-size:23px;
+ font-weight:900;
+ animation:brandGlow 4s ease-in-out infinite;
+}
+
+@keyframes brandGlow{
+ 50%{
+  box-shadow:0 0 32px #d13cff99;
+ }
+}
+
+.brand-title{
+ font-size:19px;
+ font-weight:900;
+ letter-spacing:1px;
+}
+
+.brand-title span{
+ color:#d75aff;
+}
+
+.brand-sub{
+ font-size:8px;
+ letter-spacing:2px;
+ color:#a88bd0;
+}
+
+.online{
+ display:flex;
+ align-items:center;
+ gap:7px;
+ border:1px solid #5b2b82;
+ background:#25113a;
+ padding:8px 11px;
+ border-radius:30px;
+ color:#e4b7ff;
+ font-size:9px;
+}
+
+.online-dot{
+ width:7px;
+ height:7px;
+ background:#55f4bd;
+ border-radius:50%;
+ box-shadow:0 0 12px #55f4bd;
+ animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+ 50%{opacity:.3}
+}
+
+/* HERO */
+
+.hero{
+ position:relative;
+ overflow:hidden;
+ text-align:center;
+ padding:25px 17px 24px;
+ border-radius:27px;
+ border:1px solid rgba(202,117,255,.32);
+ background:
+ linear-gradient(145deg,#2c1551dd,#100c28f5 75%);
+ box-shadow:0 20px 65px #0006;
+}
+
+.hero:before{
+ content:"";
+ position:absolute;
+ width:230px;
+ height:230px;
+ background:#b42bff;
+ border-radius:50%;
+ filter:blur(100px);
+ opacity:.19;
+ top:-100px;
+ left:50%;
+ transform:translateX(-50%);
+}
+
+.hero:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(110deg,transparent 25%,#ffffff0c 50%,transparent 75%);
+ background-size:200% 100%;
+ animation:shine 7s linear infinite;
+ pointer-events:none;
+}
+
+@keyframes shine{
+ to{background-position:-200% 0}
+}
+
+/* LOGO - FUNLINK ORIGINAL IMAGE */
+
+.logo-stage{
+ height:245px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ position:relative;
+ margin-bottom:5px;
+ isolation:isolate;
+}
+
+.logo-glow{
+ position:absolute;
+ width:205px;
+ height:205px;
+ border-radius:50%;
+ background:#bd34ff;
+ filter:blur(75px);
+ opacity:.38;
+ animation:glowPulse 4s ease-in-out infinite;
+}
+
+@keyframes glowPulse{
+ 0%,100%{
+  transform:scale(.88);
+  opacity:.25;
+ }
+ 50%{
+  transform:scale(1.13);
+  opacity:.48;
+ }
+}
+
+/* OUTER RING */
+
+.logo-ring{
+ position:absolute;
+ width:230px;
+ height:230px;
+ border:1px solid #d85cff77;
+ border-radius:50%;
+ animation:rotate 18s linear infinite;
+ box-shadow:
+ 0 0 20px #b72aff22,
+ inset 0 0 20px #b72aff15;
+}
+
+.logo-ring:before{
+ content:"";
+ position:absolute;
+ width:9px;
+ height:9px;
+ border-radius:50%;
+ background:#55dfff;
+ box-shadow:0 0 18px #55dfff;
+ top:23px;
+ right:26px;
+}
+
+.logo-ring:after{
+ content:"";
+ position:absolute;
+ width:6px;
+ height:6px;
+ border-radius:50%;
+ background:#ec37f5;
+ box-shadow:0 0 16px #ec37f5;
+ bottom:30px;
+ left:20px;
+}
+
+.logo-ring.two{
+ width:195px;
+ height:195px;
+ border-color:#368cff77;
+ animation:rotate 13s linear infinite reverse;
+}
+
+/* LOGO IMAGE */
+
+.logo-image{
+ position:relative;
+ z-index:3;
+ width:215px;
+ height:215px;
+ object-fit:contain;
+ display:block;
+ filter:
+  drop-shadow(0 0 12px #bb38ff99)
+  drop-shadow(0 0 27px #4c72ff66);
+ mix-blend-mode:screen;
+ animation:float 4s ease-in-out infinite;
+ transition:transform .4s ease;
+}
+
+.logo-stage:hover .logo-image{
+ transform:scale(1.06);
+}
+
+@keyframes rotate{
+ to{transform:rotate(360deg)}
+}
+
+@keyframes float{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-8px)}
+}
+
+.kicker{
+ position:relative;
+ color:#d99aff;
+ font-size:9px;
+ letter-spacing:3px;
+ font-weight:800;
+}
+
+.hero h1{
+ position:relative;
+ font-size:26px;
+ line-height:1.9;
+ font-weight:900;
+ margin-top:5px;
+}
+
+.hero h1 span{
+ background:linear-gradient(90deg,#ffb5ff,#c35aff,#56b9ff);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+}
+
+.hero-desc{
+ position:relative;
+ color:#c2b5d8;
+ font-size:11px;
+ line-height:2.5;
+ margin-top:8px;
+}
+
+/* STATS */
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:8px;
+ margin-top:13px;
+}
+
+.stat{
+ text-align:center;
+ padding:13px 5px;
+ border:1px solid var(--line);
+ border-radius:15px;
+ background:#170d2bce;
+ backdrop-filter:blur(12px);
+ transition:.3s;
+}
+
+.stat:hover{
+ transform:translateY(-5px);
+ border-color:#c45aff;
+ box-shadow:0 8px 25px #a12cff22;
+}
+
+.stat-icon{
+ font-size:22px;
+}
+
+.stat b{
+ display:block;
+ font-size:10px;
+ margin-top:6px;
+}
+
+.stat small{
+ color:#a897c0;
+ font-size:8px;
+}
+
+/* SECTION */
+
+.section-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin:28px 2px 13px;
+}
+
+.section-head h2{
+ font-size:15px;
+ font-weight:900;
+ display:flex;
+ align-items:center;
+ gap:9px;
+}
+
+.section-head h2:before{
+ content:"";
+ width:4px;
+ height:20px;
+ border-radius:5px;
+ background:#d75aff;
+ box-shadow:0 0 12px #c34aff;
+}
+
+.section-head span{
+ font-size:8px;
+ color:#9877bc;
+ letter-spacing:1px;
+}
+
+/* INTRO */
+
+.intro{
+ position:relative;
+ overflow:hidden;
+ padding:19px;
+ border-radius:20px;
+ border:1px solid #633b8d;
+ background:linear-gradient(145deg,#281442,#130e28);
+ box-shadow:0 12px 35px #0003;
+}
+
+.intro:after{
+ content:"✦";
+ position:absolute;
+ left:15px;
+ top:8px;
+ font-size:48px;
+ color:#ce66ff;
+ opacity:.14;
+ animation:starRotate 12s linear infinite;
+}
+
+@keyframes starRotate{
+ to{transform:rotate(360deg)}
+}
+
+.intro h3{
+ font-size:14px;
+ font-weight:900;
+}
+
+.intro h3 span{
+ color:#e17aff;
+}
+
+.intro p{
+ color:#c4b5d8;
+ font-size:11px;
+ line-height:2.6;
+ margin-top:10px;
+}
+
+.intro strong{
+ color:#fff;
+}
+
+/* MAIN ACTIONS */
+
+.actions{
+ display:grid;
+ grid-template-columns:1fr;
+ gap:12px;
+}
+
+.action-card{
+ width:100%;
+ position:relative;
+ overflow:hidden;
+ display:flex;
+ align-items:center;
+ gap:13px;
+ text-align:right;
+ padding:17px;
+ border-radius:19px;
+ border:1px solid #8144ad;
+ background:linear-gradient(110deg,#30174c,#15102c);
+ color:white;
+ transition:.3s cubic-bezier(.2,.8,.2,1);
+}
+
+.action-card:active{
+ transform:scale(.97);
+}
+
+.action-card:hover{
+ transform:translateY(-4px);
+ box-shadow:0 12px 35px #a12cff33;
+ border-color:#e4a0ff;
+}
+
+.action-card:before{
+ content:"";
+ position:absolute;
+ width:130px;
+ height:130px;
+ border-radius:50%;
+ background:#be3fff;
+ filter:blur(75px);
+ opacity:.2;
+ left:-50px;
+ top:-60px;
+}
+
+.action-card:after{
+ content:"";
+ position:absolute;
+ width:60%;
+ height:100%;
+ top:0;
+ right:-100%;
+ background:linear-gradient(90deg,transparent,#ffffff14,transparent);
+ transform:skewX(-20deg);
+ transition:.7s;
+}
+
+.action-card:hover:after{
+ right:150%;
+}
+
+.action-icon{
+ position:relative;
+ z-index:1;
+ flex-shrink:0;
+ width:54px;
+ height:54px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:27px;
+ border-radius:16px;
+ background:linear-gradient(145deg,#8b2bc4,#3b2082);
+ border:1px solid #d078ff;
+ box-shadow:0 0 20px #a32fff44;
+ transition:.3s;
+}
+
+.action-card:hover .action-icon{
+ transform:rotate(-8deg) scale(1.08);
+}
+
+.action-content{
+ flex:1;
+ position:relative;
+ z-index:1;
+}
+
+.action-content b{
+ display:block;
+ font-size:13px;
+ font-weight:900;
+}
+
+.action-content small{
+ display:block;
+ color:#b8a4d1;
+ font-size:9px;
+ margin-top:6px;
+ line-height:1.9;
+}
+
+.action-arrow{
+ position:relative;
+ z-index:1;
+ font-size:22px;
+ color:#e4a4ff;
+ transition:.3s;
+}
+
+.action-card:hover .action-arrow{
+ transform:translateX(-5px);
+}
+
+/* RESERVATION */
+
+.reserve{
+ background:linear-gradient(110deg,#2145a0,#4820a1,#8b2bcb);
+ border-color:#7e9aff;
+ box-shadow:0 8px 30px #5539ce33;
+}
+
+.reserve .action-icon{
+ background:linear-gradient(145deg,#347aff,#1746a5);
+ border-color:#8cbaff;
+}
+
+/* CHANNEL */
+
+.channel{
+ background:linear-gradient(110deg,#103c7d,#123b9e,#174bb5);
+ border-color:#368cff;
+}
+
+.channel .action-icon{
+ background:linear-gradient(145deg,#168fff,#1247a9);
+ border-color:#76cfff;
+}
+
+/* DETAIL PAGES */
+
+.page{
+ display:none;
+ animation:enter .4s ease;
+}
+
+.page.active{
+ display:block;
+}
+
+@keyframes enter{
+ from{opacity:0;transform:translateY(17px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.back{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ width:100%;
+ border:1px solid var(--line);
+ background:#1b1030;
+ color:#dfb5ff;
+ border-radius:13px;
+ padding:13px 15px;
+ font-size:11px;
+ margin-bottom:17px;
+ transition:.25s;
+}
+
+.back:hover{
+ background:#30194c;
+ border-color:#c55aff;
+}
+
+.back span{
+ font-size:18px;
+}
+
+.detail-hero{
+ position:relative;
+ overflow:hidden;
+ text-align:center;
+ padding:27px 18px;
+ border:1px solid #8244b3;
+ border-radius:23px;
+ background:
+ radial-gradient(circle at 50% 10%,#63278e88,transparent 65%),
+ linear-gradient(145deg,#281443,#100d25);
+ box-shadow:0 15px 40px #0004;
+}
+
+.detail-hero:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ opacity:.2;
+ background-image:radial-gradient(#e4a5ff 1px,transparent 1px);
+ background-size:24px 24px;
+ mask-image:linear-gradient(to bottom,black,transparent);
+}
+
+.detail-icon{
+ position:relative;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ width:75px;
+ height:75px;
+ margin:0 auto 15px;
+ border-radius:24px;
+ font-size:35px;
+ background:linear-gradient(145deg,#8e2cc9,#382078);
+ border:1px solid #e29bff;
+ box-shadow:0 0 30px #a32fff55;
+ animation:float 3s infinite;
+}
+
+.detail-hero h1{
+ position:relative;
+ font-size:21px;
+ font-weight:900;
+}
+
+.detail-hero h1 span{
+ color:#e28aff;
+}
+
+.detail-hero p{
+ position:relative;
+ font-size:11px;
+ line-height:2.6;
+ color:#c8b7dc;
+ margin-top:12px;
+}
+
+.detail-card{
+ position:relative;
+ overflow:hidden;
+ margin-top:13px;
+ padding:19px;
+ border-radius:18px;
+ border:1px solid var(--line);
+ background:linear-gradient(145deg,#211337,#110e25);
+ box-shadow:0 10px 30px #0003;
+}
+
+.detail-card h3{
+ font-size:13px;
+ color:#df91ff;
+ margin-bottom:10px;
+}
+
+.detail-card p{
+ font-size:11px;
+ color:#c5b6d7;
+ line-height:2.7;
+}
+
+.detail-card strong{
+ color:#fff;
+}
+
+.discount-button{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ width:100%;
+ margin-top:17px;
+ padding:17px;
+ border-radius:15px;
+ border:1px solid #e9a1ff;
+ background:linear-gradient(100deg,#a12bd5,#5729b7,#2477df);
+ color:#fff;
+ font-size:13px;
+ font-weight:900;
+ box-shadow:0 8px 28px #9a36ff44;
+ transition:.25s;
+ position:relative;
+ overflow:hidden;
+}
+
+.discount-button:hover{
+ transform:translateY(-3px);
+ box-shadow:0 12px 35px #9a36ff77;
+}
+
+.discount-button:active{
+ transform:scale(.97);
+}
+
+.discount-button span{
+ font-size:20px;
+}
+
+/* FOOTER */
+
+.support{
+ margin-top:24px;
+ text-align:center;
+ padding:20px 15px;
+ border:1px solid #3c438e;
+ border-radius:19px;
+ background:linear-gradient(140deg,#171d49,#14102b);
+ box-shadow:0 10px 30px #0003;
+}
+
+.support-icon{
+ font-size:28px;
+ animation:float 3s infinite;
+}
+
+.support h3{
+ font-size:13px;
+ margin-top:8px;
+}
+
+.support p{
+ font-size:10px;
+ color:#a99ac5;
+ margin-top:6px;
+ line-height:2;
+}
+
+.footer{
+ text-align:center;
+ color:#76638e;
+ font-size:9px;
+ line-height:2.5;
+ padding:24px 0 0;
+}
+
+.footer strong{
+ color:#d16cff;
+ letter-spacing:2px;
+}
+
+/* BOTTOM NAV */
+
+.bottom-nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ z-index:20;
+ max-width:490px;
+ margin:auto;
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ padding:12px 8px calc(12px + env(safe-area-inset-bottom));
+ background:#100a20ed;
+ backdrop-filter:blur(20px);
+ -webkit-backdrop-filter:blur(20px);
+ border-top:1px solid #573174;
+ box-shadow:0 -10px 40px #0006;
+}
+
+.nav{
+ border:0;
+ background:none;
+ color:#917ca9;
+ font-size:9px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:5px;
+ transition:.25s;
+}
+
+.nav span{
+ font-size:20px;
+}
+
+.nav.active{
+ color:#e18aff;
+ filter:drop-shadow(0 0 7px #c44aff);
+ transform:translateY(-2px);
+}
+
+/* TOAST */
+
+.toast{
+ position:fixed;
+ z-index:50;
+ bottom:95px;
+ left:50%;
+ transform:translate(-50%,15px);
+ opacity:0;
+ pointer-events:none;
+ background:#28143f;
+ border:1px solid #a34ad1;
+ border-radius:12px;
+ padding:12px 17px;
+ font-size:10px;
+ white-space:nowrap;
+ transition:.3s;
+}
+
+.toast.show{
+ opacity:1;
+ transform:translate(-50%,0);
+}
+
+/* RESPONSIVE */
+
+@media(min-width:700px){
+ .hero{padding-top:35px;padding-bottom:30px}
+ .logo-stage{height:260px}
+ .logo-image{width:230px;height:230px}
+ .logo-ring{width:245px;height:245px}
+ .logo-ring.two{width:210px;height:210px}
+}
+
+/* SMALL PHONES */
+
+@media(max-width:360px){
+ .app{padding-left:12px;padding-right:12px}
+ .hero h1{font-size:23px}
+ .logo-stage{height:215px}
+ .logo-image{width:190px;height:190px}
+ .logo-ring{width:205px;height:205px}
+ .logo-ring.two{width:175px;height:175px}
+ .section-head h2{font-size:13px}
+}
+
+/* ACCESSIBILITY */
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  scroll-behavior:auto!important;
+  transition-duration:.01ms!important;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<div class="app">
+
+<header class="header">
+ <div class="brand">
+  <div class="brand-icon">F</div>
+  <div>
+   <div class="brand-title">FUN<span>LINK</span></div>
+   <div class="brand-sub">ADVERTISING NETWORK</div>
+  </div>
+ </div>
+
+ <div class="online">
+  <span class="online-dot"></span>
+  FUNLINK ONLINE
+ </div>
+</header>
+
+<!-- HOME -->
+
+<main class="page active" id="home">
+
+<section class="hero">
+
+ <div class="logo-stage">
+  <div class="logo-glow"></div>
+  <div class="logo-ring"></div>
+  <div class="logo-ring two"></div>
+
+  <img
+   src="./file_00000000687c82109c99662ba68b9f1a.png"
+   class="logo-image"
+   alt="FUNLINK Logo"
+  >
+ </div>
+
+ <div class="kicker">WELCOME TO FUNLINK</div>
+
+ <h1>
+  تبلیغات هوشمند،
+  <br>
+  انتخاب <span>کیفیت</span> 🚀
+ </h1>
+
+ <p class="hero-desc">
+  ربات رزرو تبلیغات لینکدونی فانلینک
+  <br>
+  سریع، آسان و بدون دردسر
+ </p>
+
+</section>
+
+<div class="stats">
+
+ <div class="stat">
+  <div class="stat-icon">⚡</div>
+  <b>رزرو سریع</b>
+  <small>بدون اتلاف وقت</small>
+ </div>
+
+ <div class="stat">
+  <div class="stat-icon">🎯</div>
+  <b>تمرکز بر کیفیت</b>
+  <small>ممبر واقعی</small>
+ </div>
+
+ <div class="stat">
+  <div class="stat-icon">🎁</div>
+  <b>تخفیف و جایزه</b>
+  <small>فرصت‌های ویژه</small>
+ </div>
+
+</div>
+
+<div class="section-head">
+ <h2>چرا فانلینک؟ 💜</h2>
+ <span>QUALITY OVER QUANTITY</span>
+</div>
+
+<section class="intro">
+
+ <h3>
+  ما دنبال کمیت الکی نیستیم،
+  دنبال <span>کیفیت روزافزونیم!</span>
+ </h3>
+
+ <p>
+  برخلاف اکثر لینکدونی‌های تلگرام که ارقام و اعداد
+  غیرواقعی نمایش می‌دهند، لینکدونی فانلینک فقط
+  به دنبال بالابردن سطح کیفیت ممبرها و گروه‌ها
+  به‌صورت مکرر است.
+  <br><br>
+  🎯 هدف ما فقط بالا بردن عدد نیست؛
+  <strong>هدف، ساختن یک تجربه تبلیغاتی باکیفیت‌تر است.</strong>
+  <br><br>
+  فقط کافیه یک‌بار رزرو تبلیغ خودتون رو به
+  فانلینک بسپارید تا متوجه تفاوت ما با بقیه بشید.
+ </p>
+
+</section>
+
+<div class="section-head">
+ <h2>خدمات فانلینک</h2>
+ <span>CHOOSE YOUR ACTION</span>
+</div>
+
+<div class="actions">
+
+ <button class="action-card reserve" onclick="openBot()">
+  <div class="action-icon">📣</div>
+  <div class="action-content">
+   <b>رزرو نوبت تبلیغ</b>
+   <small>تبلیغ گروه و کانال خود را سریع رزرو کنید.</small>
+  </div>
+  <div class="action-arrow">←</div>
+ </button>
+
+ <button class="action-card" onclick="showPage('discount')">
+  <div class="action-icon">🎁</div>
+  <div class="action-content">
+   <b>تخفیف‌ها و جوایز فانلینک</b>
+   <small>فرصت‌های ویژه و پیشنهادهای اختصاصی شما</small>
+  </div>
+  <div class="action-arrow">←</div>
+ </button>
+
+ <button class="action-card channel" onclick="openChannel()">
+  <div class="action-icon">💜</div>
+  <div class="action-content">
+   <b>کانال فانلینک</b>
+   <small>عضو کانال رسمی فانلینک شوید.</small>
+  </div>
+  <div class="action-arrow">←</div>
+ </button>
+
+</div>
+
+<section class="support">
+ <div class="support-icon">💎</div>
+ <h3>FUNLINK | کیفیت، اولویت ماست</h3>
+ <p>
+  یک انتخاب متفاوت برای تبلیغات تلگرامی
+  <br>
+  همراه شما برای رشد بهتر گروه و کانالتون
+ </p>
+</section>
+
+<div class="footer">
+ <strong>FUNLINK ADVERTISING NETWORK</strong>
+ <br>
+ تبلیغات باکیفیت، انتخاب هوشمندانه 💜
+ <br>
+ © FUNLINK
+</div>
+
+</main>
+
+<!-- DISCOUNT PAGE -->
+
+<section class="page" id="discount">
+
+ <button class="back" onclick="showPage('home')">
+  <span>←</span>
+  بازگشت به صفحه اصلی
+ </button>
+
+ <div class="detail-hero">
+
+  <div class="detail-icon">🎁</div>
+
+  <div class="kicker">SPECIAL OFFERS & REWARDS</div>
+
+  <h1>تخفیف‌ها و <span>جوایز فانلینک</span></h1>
+
+  <p>
+   تبلیغات با هر بودجه‌ای! 💜
+   <br><br>
+   همیشه دکمه «تخفیف‌های من» رو چک کنید؛
+   چون تخفیف‌ها و جوایز متعددی برای شما عزیزان
+   در نظر گرفته‌ایم تا بتونید با هر بودجه‌ای
+   تبلیغ خودتون رو انجام بدید.
+   <br><br>
+   شاید همین الان یک جایزه یا تخفیف ویژه
+   منتظر شما باشه! ✨
+  </p>
+
+ </div>
+
+ <div class="detail-card">
+
+  <h3>🎯 پیشنهاد ویژه فانلینک</h3>
+
+  <p>
+   فرصت‌های تخفیف و جوایز شما ممکنه در زمان‌های
+   مختلف تغییر کنند.
+   <br><br>
+   برای مشاهده پیشنهادهای اختصاصی خودتون،
+   وارد ربات رزرو بشید و دکمه
+   «تخفیف‌های من» رو انتخاب کنید.
+   <br><br>
+   <strong>فراموش نکنید مرتب بررسیش کنید! 💜</strong>
+  </p>
+
+ </div>
+
+ <button class="discount-button" onclick="openBot()">
+  🎁 تخفیف‌های من
+  <span>←</span>
+ </button>
+
+ <div class="footer">
+  FUNLINK SPECIAL REWARDS
+  <br>
+  فرصت‌های ویژه برای همراهان فانلینک
+ </div>
+
+</section>
+
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-nav">
+
+ <button class="nav active" id="nav-home" onclick="showPage('home')">
+  <span>⌂</span>
+  خانه
+ </button>
+
+ <button class="nav" onclick="showPage('discount')">
+  <span>🎁</span>
+  تخفیف‌ها
+ </button>
+
+ <button class="nav" onclick="openBot()">
+  <span>📣</span>
+  رزرو تبلیغ
+ </button>
+
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+/* TELEGRAM MINI APP */
+
+const tg=window.Telegram?.WebApp;
+
+if(tg){
+ tg.ready();
+ tg.expand();
+
+ try{
+  tg.setHeaderColor('#0b0618');
+  tg.setBackgroundColor('#0b0618');
+ }catch(e){}
+}
+
+/* NAVIGATION */
+
+function showPage(name){
+
+ document.querySelectorAll('.page').forEach(p=>{
+  p.classList.remove('active');
+ });
+
+ const target=document.getElementById(name);
+
+ if(target){
+  target.classList.add('active');
+ }
+
+ document.querySelectorAll('.nav').forEach(n=>{
+  n.classList.remove('active');
+ });
+
+ const nav=document.getElementById('nav-'+name);
+
+ if(nav){
+  nav.classList.add('active');
+ }
+
+ window.scrollTo({
+  top:0,
+  behavior:'smooth'
+ });
+
+ if(tg){
+  tg.HapticFeedback?.impactOccurred('light');
+ }
+
+}
+
+/* OPEN BOT */
+
+function openBot(){
+
+ const url='https://t.me/Funlinkaward_bot?start=start';
+
+ if(tg && tg.openTelegramLink){
+  tg.openTelegramLink(url);
+ }else{
+  window.location.href=url;
+ }
+
+}
+
+/* OPEN CHANNEL */
+
+function openChannel(){
+
+ const url='https://t.me/linkdoonifun';
+
+ if(tg && tg.openTelegramLink){
+  tg.openTelegramLink(url);
+ }else{
+  window.location.href=url;
+ }
+
+}
+
+/* ANIMATED PARTICLES */
+
+const canvas=document.getElementById('particles');
+const ctx=canvas.getContext('2d');
+
+let particles=[];
+let W,H;
+
+function resize(){
+
+ const dpr=Math.min(window.devicePixelRatio||1,2);
+
+ W=window.innerWidth;
+ H=window.innerHeight;
+
+ canvas.width=W*dpr;
+ canvas.height=H*dpr;
+
+ canvas.style.width=W+'px';
+ canvas.style.height=H+'px';
+
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+
+ particles=[];
+
+ let count=Math.min(75,Math.floor(W/5));
+
+ for(let i=0;i<count;i++){
+
+  particles.push({
+   x:Math.random()*W,
+   y:Math.random()*H,
+   r:Math.random()*1.8+.3,
+   s:Math.random()*.4+.12,
+   a:Math.random()*.65+.1,
+   color:Math.random()>.5?'190,80,255':'60,150,255'
+  });
+
+ }
+
+}
+
+function animate(){
+
+ ctx.clearRect(0,0,W,H);
+
+ particles.forEach(p=>{
+
+  p.y-=p.s;
+
+  if(p.y<0){
+   p.y=H;
+   p.x=Math.random()*W;
+  }
+
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+
+  ctx.fillStyle=`rgba(${p.color},${p.a})`;
+  ctx.shadowBlur=12;
+  ctx.shadowColor='#bc46ff';
+  ctx.fill();
+
+ });
+
+ requestAnimationFrame(animate);
+
+}
+
+window.addEventListener('resize',resize);
+
+resize();
+animate();
+
+</script>
+
+</body>
+</html>
